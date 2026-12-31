@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>In Obsidian öffnen</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.5 system-ui, sans-serif; display: grid; place-items: center; min-height: 90vh; margin: 0; padding: 0 20px; text-align: center; }
+  a { display: inline-block; padding: 14px 24px; border-radius: 10px; background: #6d3fd1; color: #fff; text-decoration: none; }
+  a[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p id="text">Obsidian wird geöffnet …</p>
+  <a id="open" hidden>In Obsidian öffnen</a>
+</main>
+<script>
+  // Name des Vaults, auf allen Geräten gleich
+  const VAULT = "Notizen";
+
+  function start() {
+    const id = location.hash.slice(1).toLowerCase();
+    const text = document.getElementById("text");
+    const link = document.getElementById("open");
+    // Nur echte Notiz-IDs werden weitergereicht, alles andere wird abgewiesen
+    if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) {
+      text.textContent = "Dieser Link enthält keine gültige Notiz-ID.";
+      link.hidden = true;
+      return;
+    }
+    text.textContent = "Falls sich Obsidian nicht von selbst öffnet:";
+    link.href = "obsidian://adv-uri?vault=" + encodeURIComponent(VAULT) + "&uid=" + id;
+    link.hidden = false;
+    location.href = link.href;
+  }
+  window.addEventListener("hashchange", start);
+  start();
+</script>
+</body>
+</html>
